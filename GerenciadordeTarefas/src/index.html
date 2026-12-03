@@ -48,10 +48,60 @@
           <label for="data">Data de conclusão</label>
           <input type="date" id="data">
         </div>
- 
-        <!-- Mensagem de erro da validação -->
+
+        <!-- Mensagem de erro -->
         <p id="mensagem-erro" class="mensagem-erro" role="alert"></p>
  
         <button type="submit">Adicionar tarefa</button>
       </form>
     </section>
+
+    <section id="area-indicadores">
+      <h2>Resumo</h2>
+      <p>Total de tarefas: <span id="total-tarefas">0</span></p>
+      <p>Tarefas pendentes: <span id="total-pendentes">0</span></p>
+      <p>Tarefas concluídas: <span id="total-concluidas">0</span></p>
+    </section>
+
+     <section id="area-filtros">
+      <h2>Filtros</h2>
+ 
+      <div class="campo">
+        <label for="filtro-situacao">Situação</label>
+        <select id="filtro-situacao">
+          <option value="todas">Todas</option>
+          <option value="pendentes">Pendentes</option>
+          <option value="concluidas">Concluídas</option>
+        </select>
+      </div>
+ 
+      <div class="campo">
+        <label for="filtro-categoria">Categoria</label>
+        <select id="filtro-categoria">
+          <option value="todas">Todas</option>
+          <option value="Estudos">Estudos</option>
+          <option value="Trabalho">Trabalho</option>
+          <option value="Casa">Casa</option>
+          <option value="Pessoal">Pessoal</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="campo">
+      <label for="filtro-texto">Pesquisar</label>
+      <input type="text" id="filtro-texto" placeholder="Buscar pela descrição">
+    </div>
+
+    <section id="area-tarefas">
+      <h2>Tarefas</h2>
+      <button type="button" id="botao-excluir-concluidas" class="botao-excluir">Excluir todas as concluídas</button>
+      <div id="lista-tarefas"></div>
+    </section>
+ 
+  </main>
+ 
+  <script src="javascript/script.js"></script>
+
+
+</body>
+</html>
