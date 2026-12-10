@@ -20,12 +20,16 @@
       <form id="form-tarefa" novalidate>
         <div class="campo">
           <label for="descricao">Descrição</label>
-          <input type="text" id="descricao" placeholder="Ex.: Fazer exercícios de JavaScript">
+          <input 
+            type="text" 
+            id="descricao" 
+            placeholder="Ex.: Fazer exercícios de JavaScript"
+            required>
         </div>
  
         <div class="campo">
           <label for="categoria">Categoria</label>
-          <select id="categoria">
+          <select id="categoria" required>
             <option value="">Selecione...</option>
             <option value="Estudos">Estudos</option>
             <option value="Trabalho">Trabalho</option>
@@ -36,7 +40,7 @@
  
         <div class="campo">
           <label for="prioridade">Prioridade</label>
-          <select id="prioridade">
+          <select id="prioridade" required>
             <option value="">Selecione...</option>
             <option value="Baixa">Baixa</option>
             <option value="Média">Média</option>
@@ -46,7 +50,10 @@
  
         <div class="campo">
           <label for="data">Data de conclusão</label>
-          <input type="date" id="data">
+          <input 
+            type="date" 
+            id="data" 
+            required>
         </div>
 
         <!-- Mensagem de erro -->
@@ -85,17 +92,30 @@
           <option value="Pessoal">Pessoal</option>
         </select>
       </div>
+
+      <div class="campo">
+        <label for="filtro-texto">Pesquisar</label>
+        <input 
+          type="text" 
+          id="filtro-texto" 
+          placeholder="Buscar pela descrição">
+      </div>
+
     </section>
 
-    <div class="campo">
-      <label for="filtro-texto">Pesquisar</label>
-      <input type="text" id="filtro-texto" placeholder="Buscar pela descrição">
-    </div>
 
     <section id="area-tarefas">
-      <h2>Tarefas</h2>
-      <button type="button" id="botao-excluir-concluidas" class="botao-excluir">Excluir todas as concluídas</button>
-      <div id="lista-tarefas"></div>
+      <div class="titulo-lista">
+        <h2>Tarefas</h2>
+        
+        <button 
+          type="button" 
+          id="botao-excluir-concluidas" 
+          class="botao-excluir"> Excluir todas as concluídas </button>
+      </div>
+
+      <div id="lista-tarefas" aria-live="polite"></div>
+
     </section>
  
   </main>
