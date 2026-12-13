@@ -166,3 +166,228 @@ section {
 #form-tarefa button:hover {
     background-color: #477B61;
 }
+
+/* Agenda semanal */
+
+#area-tarefas {
+    margin-bottom: 30px;
+}
+
+.titulo-lista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.titulo-lista h2 {
+    color: #477B61;
+    font-size: 24px;
+    margin: 0;
+}
+
+/* Grupos por dia */
+
+.grupo-dia {
+    background-color: #EAF3ED;
+    padding: 20px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(52, 68, 63, 0.05);
+}
+
+.grupo-dia h3 {
+    color: #477B61;
+    font-size: 17px;
+    font-weight: 800;
+    text-transform: capitalize;
+    margin: 0 0 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #E5EEE8;
+}
+
+/* cartões de tarefa */
+
+.tarefa {
+  background-color: #FFFFFF;
+  padding: 18px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  border: 1px solid #E5EEE8;
+  box-shadow: 0 2px 8px rgba(52, 68, 63, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tarefa:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(52, 68, 63, 0.09);
+}
+
+.tarefa h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: #34443F;
+}
+
+.tarefa p {
+    font-size: 14px;
+    margin: 6px 0;
+    color: #71847A;
+}
+
+/* indicadores de prioridade */
+
+.tarefa.prioridade-baixa {
+    border-left: 5px solid #65A88A;
+}
+
+.tarefa.prioridade-média {
+    border-left: 5px solid #D9A441;
+}
+
+.tarefa.prioridade-alta {
+    border-left: 5px solid #D98278;
+}
+
+/* Cores das categorias */
+
+.categoria-estudos {
+    background-color: #E9E1F7;
+    color: #715D9B;
+}
+
+.categoria-trabalho {
+    background-color: #DCEBFA;
+    color: #426C99;
+}
+
+.categoria-casa {
+    background-color: #D9F0E5;
+    color: #477B61;
+}
+
+.categoria-pessoal {
+    background-color: #F5DCD5;
+    color: #A65F52;
+}
+
+/* Etiquetas de categoria */
+
+.categoria {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    margin: 8px 0;
+}
+
+.botao-concluir {
+    background-color: #65A88A;
+    color: #FFFFFF;
+}
+
+.botao-excluir {
+    background-color: #F5DCD5;
+    color: #A65F52;
+}
+.botao-concluir,
+.botao-excluir,
+.botao-editar {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.botao-concluir:hover {
+    background-color: #477B61;
+    transform: translateY(-1px);
+}
+
+.botao-excluir:hover {
+    background-color: #EBC5BB;
+    transform: translateY(-1px);
+}
+.botoes-tarefa {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.prazo-atrasado {
+    display: inline-block;
+    padding: 5px 10px;
+    margin-top: 5px;
+    border-radius: 20px;
+    background-color: #F5DCD5;
+    color: #A65F52;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.botao-editar {
+    background-color: #DCEBFA;
+    color: #426C99;
+}
+
+.botao-editar:hover {
+    background-color: #C5DDF3;
+    transform: translateY(-1px);
+}
+
+
+/* Responsividade para celulares */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    #area-indicadores {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    #area-indicadores p {
+        min-width: calc(50% - 5px);
+        padding: 15px 10px;
+    }
+
+    #form-tarefa {
+        grid-template-columns: 1fr;
+    }
+
+    #area-cadastro {
+        padding: 18px;
+    }
+
+    .titulo-lista {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .grupo-dia {
+        padding: 15px;
+    }
+
+    .tarefa {
+        padding: 15px;
+    }
+
+    .botoes-tarefa {
+        flex-wrap: wrap;
+    }
+
+}
+

@@ -27,7 +27,7 @@
 
  
     <section id="area-cadastro">
-      <h2>Nova tarefa</h2>
+      <h2 id="titulo-formulario">Nova tarefa</h2>
 
       <form id="form-tarefa" novalidate>
         <div class="campo">
@@ -71,7 +71,10 @@
         <!-- Mensagem de erro -->
         <p id="mensagem-erro" class="mensagem-erro" role="alert"></p>
  
-        <button type="submit">Adicionar tarefa</button>
+        <button type="submit" id="botao-salvar">Adicionar tarefa</button>
+
+        <button type="button" id="botao-cancelar" hidden> Cancelar edição </button>
+        
       </form>
     </section>
 

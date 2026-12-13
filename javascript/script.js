@@ -11,6 +11,9 @@ const campoData = document.getElementById("data");
 
 const mensagemErro = document.getElementById("mensagem-erro");
 const listaTarefas = document.getElementById("lista-tarefas");
+const botaoCancelar = document.getElementById("botao-cancelar");
+const tituloFormulario = document.getElementById("titulo-formulario");
+const botaoSalvar = document.getElementById("botao-salvar");
 
 const totalTasks = document.getElementById("total-tarefas");
 const pendingTasks = document.getElementById("total-pendentes");
@@ -24,8 +27,9 @@ const searchInput = document.getElementById("filtro-texto");
 //Array tarefas
 
 let tasks = [];
+let editingTaskId = null;
 
-// Função pra adicionar tarefas
+// Função pra adicionar ou editar tarefas
 
 function addTask(event) {
     event.preventDefault(); 
@@ -34,22 +38,47 @@ function addTask(event) {
     const category = campoCategoria.value;
     const priority = campoPrioridade.value;
     const date = campoData.value;
-    const isValid = validateForm(description, category, priority, date);
+    
+    //Verificar se estamos editando a tarefa
+
+    const taskBeingEdited = tasks.find(function(item) {
+        return item.id === editingTaskId;
+    });
+
+    const keepOriginalDate = taskBeingEdited && taskBeingEdited.date === date;
+
+    const isValid = validateForm(description, category, priority, date, keepOriginalDate);
 
     if (!isValid) {
-    return;
-}
+        return;
+    }
 
-    const newTask = {
-        id: Date.now(),
-        description: description,
-        category: category,
-        priority: priority,
-        date: date,
-        complete: false
-    };
+    // atualizar tarefa existente
 
-    tasks.push(newTask);
+    if (editingTaskId !== null) {
+
+        taskBeingEdited.description = description;
+        taskBeingEdited.category = category;
+        taskBeingEdited.priority = priority;
+        taskBeingEdited.date = date;
+
+    } else {
+
+        // criar nova tarefa
+
+           const newTask = {
+            id: Date.now(),
+            description: description,
+            category: category,
+            priority: priority,
+            date: date,
+            completed: false
+        };
+
+        tasks.push(newTask);
+    }
+
+    //Salvar e atualizar a tela
 
     saveTasks();
 
@@ -59,8 +88,55 @@ function addTask(event) {
 
     mensagemErro.textContent = "";
 
-    console.log(tasks);
-} 
+    editingTaskId = null;
+
+    tituloFormulario.textContent = "Nova tarefa";
+    botaoSalvar.textContent = "Adicionar tarefa";
+    botaoCancelar.hidden = true;
+
+}
+
+// Função para editar tarefas
+
+function editTask(id) {
+
+    const task = tasks.find(function(item) {
+        return item.id === id;
+    });
+
+    if (!task) {
+        return;
+    }
+
+    editingTaskId = id;
+
+    campoDescricao.value = task.description;
+    campoCategoria.value = task.category;
+    campoPrioridade.value = task.priority;
+    campoData.value = task.date;
+
+    tituloFormulario.textContent = "Editar tarefa";
+    botaoSalvar.textContent = "Salvar alterações";
+    botaoCancelar.hidden = false;
+
+    mensagemErro.textContent = "";
+
+}
+
+// Função para cancelar edição
+
+function cancelEdit() {
+    formulario.reset();
+
+    mensagemErro.textContent = "";
+
+    editingTaskId = null;
+
+    tituloFormulario.textContent = "Nova tarefa";
+    botaoSalvar.textContent = "Adicionar tarefa";
+
+    botaoCancelar.hidden = true;
+}
 
 // Função para exibir tarefas
 
@@ -70,8 +146,24 @@ function renderTasks() {
 
     const filteredTasks = filterTasks();
 
+    // Ordem de prioridade das tarefas
+
+    const priorityOrder = {
+        "Alta": 1,
+        "Média": 2,
+        "Baixa": 3
+    };
+
+    // Organizar tarefas por data e prioridade
+
     const sortedTasks = filteredTasks.slice().sort(function(a, b) {
-        return a.date.localeCompare(b.date);
+
+        if (a.date !== b.date) {
+            return a.date.localeCompare(b.date);
+        }
+
+        return priorityOrder[a.priority] - priorityOrder[b.priority];
+
     });
 
     if (filteredTasks.length === 0) {
@@ -93,6 +185,14 @@ function renderTasks() {
 
     let currentDate = "";
     let dayContainer;
+
+    // Data atual no formato AAAA-MM-DD
+
+    const today = new Date();
+
+    const todayDate = today.getFullYear() + "-" +
+    String(today.getMonth() + 1).padStart(2, "0") + "-" +
+    String(today.getDate()).padStart(2, "0");
 
     sortedTasks.forEach(function(task) {
 
@@ -128,8 +228,10 @@ function renderTasks() {
         const title = document.createElement("h3");
         title.textContent = task.description;
 
-        const category = document.createElement("p");
-        category.textContent = "Categoria: " + task.category;
+        const category = document.createElement("span");
+        category.classList.add("categoria");
+        category.classList.add("categoria-" + task.category.toLowerCase());
+        category.textContent=task.category;
 
         const priority = document.createElement("p");
         priority.textContent = "Prioridade: " + task.priority;
@@ -137,30 +239,71 @@ function renderTasks() {
         const date = document.createElement("P");
         date.textContent = "Prazo: " + task.date;
 
+        // Identificar prazo da tarefa
+
+        if (!task.completed && task.date < todayDate) {
+
+        const deadlineStatus = document.createElement("span");
+
+        deadlineStatus.textContent = "Atrasada";
+        deadlineStatus.classList.add("prazo-atrasado");
+
+        taskElement.appendChild(deadlineStatus);
+
+}
+
         const status = document.createElement("p");
         status.textContent = task.completed ? "Concluída" : "Pendente";
+        
+        // botões
+
+        const buttonContainer = document.createElement("div");
+        buttonContainer.classList.add("botoes-tarefa");
+
+        // botão concluir
 
         const completeButton = document.createElement("button");
         completeButton.textContent = task.completed ? "Desfazer conclusão" : "Concluir";
+        completeButton.classList.add("botao-concluir");
 
         completeButton.addEventListener("click", function() {
             toggleTask(task.id);
         });
+        
+        // botão excluir 
 
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Excluir";
+        deleteButton.classList.add("botao-excluir");
 
         deleteButton.addEventListener("click", function() {
             deleteTask(task.id);
         });
+
+        // Botão editar
+
+        const editButton = document.createElement("button");
+        editButton.textContent = "Editar";
+        editButton.classList.add("botao-editar");
+
+        editButton.addEventListener("click", function() {
+            editTask(task.id);
+        });
+
+        buttonContainer.appendChild(editButton);
+
+        // adicionando botões ao container
+
+        buttonContainer.appendChild(completeButton);
+        buttonContainer.appendChild(deleteButton);
+        buttonContainer.appendChild(editButton);
 
         taskElement.appendChild(title);
         taskElement.appendChild(category);
         taskElement.appendChild(priority);
         taskElement.appendChild(date);
         taskElement.appendChild(status);
-        taskElement.appendChild(completeButton);
-        taskElement.appendChild(deleteButton);
+        taskElement.appendChild(buttonContainer);
 
         dayContainer.appendChild(taskElement);
 
@@ -209,7 +352,7 @@ function filterTasks() {
 
 //Função para validar o formulário
 
-function validateForm(description, category, priority, date) {
+function validateForm(description, category, priority, date, keepOriginalDate = false) {
 
     if (description.length < 3) {
     mensagemErro.textContent = "A descrição deve ter pelo menos 3 caracteres.";
@@ -232,7 +375,7 @@ function validateForm(description, category, priority, date) {
     String(today.getMonth() + 1).padStart(2, "0") + "-" +
     String(today.getDate()).padStart(2, "0");
 
-    if (date < currentDate) {
+    if (date < currentDate && !keepOriginalDate) {
     mensagemErro.textContent = "A data da tarefa não pode estar no passado.";
     return false;
 }
@@ -304,7 +447,7 @@ function saveTasks() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
-// Função para carregar as tarefas
+// Função para carregar tarefas
 
 function loadTasks() {
 
@@ -312,9 +455,21 @@ function loadTasks() {
 
     if (savedTasks) {
         tasks = JSON.parse(savedTasks);
+
+        tasks.forEach(function(task) {
+
+            if (task.completed === undefined) {
+                task.completed = false;
+            }
+
+        });
+
+        saveTasks();
     }
+
     renderTasks();
 }
+
 
 //Evento de envio do Form
 
@@ -325,5 +480,6 @@ formulario.addEventListener("submit", addTask);
 statusFilter.addEventListener("change", renderTasks);
 categoryFilter.addEventListener("change", renderTasks);
 searchInput.addEventListener("input", renderTasks);
+botaoCancelar.addEventListener("click", cancelEdit);
 
 loadTasks();
