@@ -57,6 +57,8 @@ function addTask(event) {
 
     formulario.reset();
 
+    mensagemErro.textContent = "";
+
     console.log(tasks);
 } 
 
@@ -67,6 +69,10 @@ function renderTasks() {
     listaTarefas.innerHTML = "";
 
     const filteredTasks = filterTasks();
+
+    const sortedTasks = filteredTasks.slice().sort(function(a, b) {
+        return a.date.localeCompare(b.date);
+    });
 
     if (filteredTasks.length === 0) {
 
@@ -85,10 +91,39 @@ function renderTasks() {
     return;
 }
 
-    filteredTasks.forEach(function(task) {
+    let currentDate = "";
+    let dayContainer;
+
+    sortedTasks.forEach(function(task) {
+
+        if (task.date !== currentDate) {
+
+            currentDate = task.date;
+
+            dayContainer = document.createElement("div");
+            dayContainer.classList.add("grupo-dia");
+
+            const dayTitle = document.createElement("h3");
+
+            const taskDate = new Date(task.date + "T00:00:00");
+
+            dayTitle.textContent = taskDate.toLocaleDateString("pt-BR", {
+                weekday: "long",
+                day: "2-digit",
+                month: "long"
+            });
+
+            dayContainer.appendChild(dayTitle);
+
+            listaTarefas.appendChild(dayContainer);
+        }
 
         const taskElement = document.createElement("div");
         taskElement.classList.add("tarefa");
+        taskElement.classList.add("prioridade-" + task.priority.toLowerCase());
+        if (task.completed) {
+            taskElement.classList.add("concluida");
+        }
 
         const title = document.createElement("h3");
         title.textContent = task.description;
@@ -127,7 +162,7 @@ function renderTasks() {
         taskElement.appendChild(completeButton);
         taskElement.appendChild(deleteButton);
 
-        listaTarefas.appendChild(taskElement);
+        dayContainer.appendChild(taskElement);
 
         });
 
@@ -175,10 +210,32 @@ function filterTasks() {
 //Função para validar o formulário
 
 function validateForm(description, category, priority, date) {
+
+    if (description.length < 3) {
+    mensagemErro.textContent = "A descrição deve ter pelo menos 3 caracteres.";
+    return false;
+}
+
+    if (isNaN(Date.parse(date))) {
+    mensagemErro.textContent = "Informe uma data válida.";
+    return false;
+}
+
     if (description === "" || category === "" || priority === "" || date === "") {
         mensagemErro.textContent = "Preencha todos os campos!";
         return false;
-    }
+}
+
+    const today = new Date();
+
+    const currentDate = today.getFullYear() + "-" +
+    String(today.getMonth() + 1).padStart(2, "0") + "-" +
+    String(today.getDate()).padStart(2, "0");
+
+    if (date < currentDate) {
+    mensagemErro.textContent = "A data da tarefa não pode estar no passado.";
+    return false;
+}
 
     mensagemErro.textContent = "";
 

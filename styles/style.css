@@ -1,11 +1,13 @@
+/* Configurações gerais */
+
 * {
   box-sizing: border-box;
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f2f2f2;
-  color: #333333;
+  font-family: "Nunito", sans-serif;
+  background-color: #F3F8F5;
+  color: #34443F;
   margin: 0;
   padding: 20px;
 }
@@ -16,22 +18,151 @@ main {
 }
 header {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 30px;
 }
 
 h1 {
-  margin: 0;
-  color: #2f5435;
+  font-size: 36px;
+  font-weight: 800;
+  color: #477B61;
+  margin-bottom: 5px;
 }
 
 h2 {
+  font-size: 16px;
+  font-weight: 500;
+  color: #71847A;
   margin-top: 0;
-  font-size: 20px;
 }
+
 section {
   background-color: #ffffff;
   border: 1px solid #cccccc;
   border-radius: 6px;
   padding: 15px;
   margin-bottom: 20px;
+}
+
+/* Indicadores */
+
+#area-indicadores {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+#area-indicadores h2 {
+    display: none;
+}
+
+#area-indicadores p {
+    flex: 1;
+    margin: 0;
+    padding: 20px;
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+}
+
+#area-indicadores p:nth-of-type(1) {
+    background-color: #DCEBFA;
+}
+
+#area-indicadores p:nth-of-type(2) {
+    background-color: #F8EDC9;
+}
+
+#area-indicadores p:nth-of-type(3) {
+    background-color: #D9F0E5;
+}
+
+#area-indicadores span {
+    display: block;
+    font-size: 26px;
+    margin-top: 5px;
+}
+
+/* Área de cadastro */
+
+#area-cadastro {
+    background-color: #FFFFFF;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 12px rgba(52, 68, 63, 0.06);
+}
+
+#area-cadastro h2 {
+    margin-top: 0;
+    color: #477B61;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+/* Campos do formulário */
+
+#form-tarefa {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #DCE8E0;
+    border-radius: 10px;
+    background-color: #F9FBF9;
+    color: #34443F;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: #65A88A;
+}
+
+/* Mensagem de erro */
+
+.mensagem-erro {
+    grid-column: 1 / -1;
+    color: #B94A48;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Botão de cadastro */
+
+#form-tarefa button {
+    grid-column: 1 / -1;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    background-color: #65A88A;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#form-tarefa button:hover {
+    background-color: #477B61;
 }

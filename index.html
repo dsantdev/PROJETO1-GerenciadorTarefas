@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TaskIn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
@@ -14,6 +17,14 @@
   </header>
  
   <main>
+
+    <section id="area-indicadores">
+      <h2>Resumo</h2>
+      <p>Total de tarefas: <span id="total-tarefas">0</span></p>
+      <p>Tarefas pendentes: <span id="total-pendentes">0</span></p>
+      <p>Tarefas concluídas: <span id="total-concluidas">0</span></p>
+    </section>
+
  
     <section id="area-cadastro">
       <h2>Nova tarefa</h2>
@@ -64,15 +75,8 @@
       </form>
     </section>
 
-    <section id="area-indicadores">
-      <h2>Resumo</h2>
-      <p>Total de tarefas: <span id="total-tarefas">0</span></p>
-      <p>Tarefas pendentes: <span id="total-pendentes">0</span></p>
-      <p>Tarefas concluídas: <span id="total-concluidas">0</span></p>
-    </section>
-
      <section id="area-filtros">
-      <h2>Filtros</h2>
+      <h2>Buscar tarefas</h2>
  
       <div class="campo">
         <label for="filtro-situacao">Situação</label>
@@ -106,18 +110,21 @@
 
 
     <section id="area-tarefas">
+      
       <div class="titulo-lista">
-        <h2>Tarefas</h2>
-        
-        <button 
-          type="button" 
-          id="botao-excluir-concluidas" 
-          class="botao-excluir"> Excluir todas as concluídas </button>
-      </div>
+        <h2>Minha agenda</h2>
 
-      <div id="lista-tarefas" aria-live="polite"></div>
+        <button
+            type="button"
+            id="botao-excluir-concluidas"
+            class="botao-excluir">
+            Excluir todas as concluídas
+        </button>
+    </div>
 
-    </section>
+    <div id="lista-tarefas" aria-live="polite"></div>
+
+</section>
  
   </main>
  
