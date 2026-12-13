@@ -73,13 +73,13 @@ Uma tarefa é identificada como atrasada quando permanece pendente e possui uma 
 
 Como executar:
 
-Baixe ou clone este repositório.
+1. Baixe ou clone este repositório.
 
-Abra a pasta do projeto no Visual Studio Code ou em outro editor.
+2. Abra a pasta do projeto no Visual Studio Code ou em outro editor.
 
-Abra o arquivo index.html em um navegador.
+3. Abra o arquivo index.html em um navegador.
 
-Não é necessário instalar dependências ou configurar um servidor para executar a aplicação. A conexão com a internet é necessária para carregar os recursos externos de fonte e ícones.
+É necessária conexão com a internet para carregar a fonte Nunito e os ícones da biblioteca Lucide, utilizados externamente no projeto.
 
 Autora:
 
