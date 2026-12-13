@@ -451,6 +451,33 @@ function deleteTask(id) {
     renderTasks();
 }
 
+// Função para excluir as tarefas concluídas
+
+function deleteCompletedTasks() {
+
+    const completed = tasks.some(function(task) {
+        return task.completed === true;
+    });
+
+    if (!completed) {
+        alert("Não há tarefas concluídas para excluir");
+        return;
+    }
+    const confirmation = confirm("Tem certeza que deseja excluir todas as tarefas concluídas?");
+
+    if (!confirmation) {
+        return;
+    }
+
+    tasks = tasks.filter(function(task) {
+        return task.completed === false;
+    });
+
+    saveTasks();
+
+    renderTasks();
+}
+
 // Função para atualizar indicadores
 
 function updateIndicators() {
@@ -502,11 +529,17 @@ function loadTasks() {
 
 formulario.addEventListener("submit", addTask);
 
+
 //Evento dos filtros
 
 statusFilter.addEventListener("change", renderTasks);
 categoryFilter.addEventListener("change", renderTasks);
 searchInput.addEventListener("input", renderTasks);
 botaoCancelar.addEventListener("click", cancelEdit);
+
+const botaoExcluirConcluidas = document.getElementById("botao-excluir-concluidas");
+
+botaoExcluirConcluidas.addEventListener("click", deleteCompletedTasks);
+
 
 loadTasks();
