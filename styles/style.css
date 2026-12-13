@@ -13,9 +13,11 @@ body {
 }
 
 main {
-  max-width: 700px;
+  max-width: 1200px;
+  width: 100%;
   margin: 0 auto;
 }
+
 header {
   text-align: center;
   margin-bottom: 30px;
@@ -194,6 +196,7 @@ section {
     border-radius: 18px;
     margin-bottom: 20px;
     box-shadow: 0 3px 12px rgba(52, 68, 63, 0.05);
+    height: fit-content;
 }
 
 .grupo-dia h3 {
@@ -204,6 +207,13 @@ section {
     margin: 0 0 15px;
     padding-bottom: 10px;
     border-bottom: 1px solid #E5EEE8;
+}
+
+#lista-tarefas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
 }
 
 /* cartões de tarefa */
@@ -391,6 +401,10 @@ section {
     .grupo-dia {
         padding: 15px;
     }
+
+    #lista-tarefas {
+    grid-template-columns: 1fr;
+}
 
     .tarefa {
         padding: 15px;
