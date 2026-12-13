@@ -243,13 +243,21 @@ function renderTasks() {
 
         if (!task.completed && task.date < todayDate) {
 
-        const deadlineStatus = document.createElement("span");
+            const deadlineStatus = document.createElement("span");
 
-        deadlineStatus.textContent = "Atrasada";
-        deadlineStatus.classList.add("prazo-atrasado");
+            deadlineStatus.textContent = "Atrasada";
+            deadlineStatus.classList.add("prazo-atrasado");
 
-        taskElement.appendChild(deadlineStatus);
+            taskElement.appendChild(deadlineStatus);
 
+        } else if (!task.completed && task.date === todayDate) {
+
+            const deadlineStatus = document.createElement("span");
+
+            deadlineStatus.textContent = "Hoje";
+            deadlineStatus.classList.add("prazo-hoje");
+
+            taskElement.appendChild(deadlineStatus);
 }
 
         const status = document.createElement("p");
