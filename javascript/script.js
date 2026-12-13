@@ -231,7 +231,20 @@ function renderTasks() {
         const category = document.createElement("span");
         category.classList.add("categoria");
         category.classList.add("categoria-" + task.category.toLowerCase());
-        category.textContent=task.category;
+
+        // Definir ícone da categoria
+        const categoryIcons = {
+            Estudos: "book-open",
+            Trabalho: "briefcase-business",
+            Casa: "house",
+            Pessoal: "heart"
+        };
+
+        const icon = document.createElement("i");
+        icon.setAttribute("data-lucide", categoryIcons[task.category]);
+
+        category.appendChild(icon);
+        category.append(" " + task.category);
 
         const priority = document.createElement("p");
         priority.textContent = "Prioridade: " + task.priority;
@@ -271,7 +284,10 @@ function renderTasks() {
         // botão concluir
 
         const completeButton = document.createElement("button");
-        completeButton.textContent = task.completed ? "Desfazer conclusão" : "Concluir";
+        completeButton.innerHTML = task.completed
+            ? '<i data-lucide="undo-2"></i>'
+            : '<i data-lucide="check"></i>';
+        completeButton.title = task.completed ? "Desfazer conclusão" : "Concluir";
         completeButton.classList.add("botao-concluir");
 
         completeButton.addEventListener("click", function() {
@@ -281,7 +297,8 @@ function renderTasks() {
         // botão excluir 
 
         const deleteButton = document.createElement("button");
-        deleteButton.textContent = "Excluir";
+        deleteButton.innerHTML = '<i data-lucide="trash-2"></i>';
+        deleteButton.title = "Excluir tarefa";
         deleteButton.classList.add("botao-excluir");
 
         deleteButton.addEventListener("click", function() {
@@ -291,14 +308,14 @@ function renderTasks() {
         // Botão editar
 
         const editButton = document.createElement("button");
-        editButton.textContent = "Editar";
+        editButton.innerHTML = '<i data-lucide="pencil"></i>';
+        editButton.title = "Editar tarefa";
         editButton.classList.add("botao-editar");
 
         editButton.addEventListener("click", function() {
             editTask(task.id);
         });
 
-        buttonContainer.appendChild(editButton);
 
         // adicionando botões ao container
 
@@ -318,6 +335,8 @@ function renderTasks() {
         });
 
     updateIndicators();   
+
+    lucide.createIcons();
 }
 
 //Função para filtrar tarefas

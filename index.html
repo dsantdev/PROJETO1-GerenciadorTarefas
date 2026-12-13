@@ -12,7 +12,7 @@
 <body>
    
   <header>
-    <h1>TaskIn</h1>
+    <h1>TaskIn <i data-lucide="calendar-check"></i> </h1>
     <h2>Seu único gerenciador de tarefas</h2>
   </header>
  
@@ -35,7 +35,7 @@
           <input 
             type="text" 
             id="descricao" 
-            placeholder="Ex.: Fazer exercícios de JavaScript"
+            placeholder="Ex.: Programar o projeto final"
             required>
         </div>
  
@@ -74,7 +74,7 @@
         <button type="submit" id="botao-salvar">Adicionar tarefa</button>
 
         <button type="button" id="botao-cancelar" hidden> Cancelar edição </button>
-        
+
       </form>
     </section>
 
@@ -131,7 +131,11 @@
  
   </main>
  
+  <script src="https://unpkg.com/lucide@latest"></script>
   <script src="javascript/script.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
 
 
 </body>

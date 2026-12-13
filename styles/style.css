@@ -13,9 +13,17 @@ body {
 }
 
 main {
-  max-width: 1200px;
+  max-width: 1700px;
   width: 100%;
   margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.75fr) minmax(0, 2fr);
+  gap: 20px;
+  align-items: start;
+}
+
+main > section {
+  margin-bottom: 0;
 }
 
 header {
@@ -28,6 +36,10 @@ h1 {
   font-weight: 800;
   color: #477B61;
   margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
 
 h2 {
@@ -48,172 +60,185 @@ section {
 /* Indicadores */
 
 #area-indicadores {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 25px;
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 0;
 }
 
 #area-indicadores h2 {
-    display: none;
+  display: none;
 }
 
 #area-indicadores p {
-    flex: 1;
-    margin: 0;
-    padding: 20px;
-    border-radius: 16px;
-    font-size: 15px;
-    font-weight: 700;
-    text-align: center;
+  flex: 1;
+  margin: 0;
+  padding: 22px;
+  border-radius: 18px;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: left;
+  box-shadow: 0 3px 12px rgba(53, 70, 65, 0.04);
 }
 
 #area-indicadores p:nth-of-type(1) {
-    background-color: #DCEBFA;
+  background-color: #E5EFFB;
+  color: #426C99;
 }
 
 #area-indicadores p:nth-of-type(2) {
-    background-color: #F8EDC9;
+  background-color: #fff8e6;
+    color: #9a7223;
 }
 
 #area-indicadores p:nth-of-type(3) {
-    background-color: #D9F0E5;
+  background-color: #D9F0E5;
 }
 
 #area-indicadores span {
-    display: block;
-    font-size: 26px;
-    margin-top: 5px;
+  display: block;
+  font-size: 32px;
+  font-weight: 800;
+  margin-top: 8px;
+  line-height: 1;
 }
 
 /* Área de cadastro */
 
 #area-cadastro {
-    background-color: #FFFFFF;
-    padding: 25px;
-    border-radius: 18px;
-    margin-bottom: 30px;
-    box-shadow: 0 3px 12px rgba(52, 68, 63, 0.06);
+  grid-column: 1;
+  grid-row: 2 / span 2;
+  background-color: #FFFFFF;
+  padding: 25px;
+  border-radius: 18px;
+  margin-bottom: 30px;
+  box-shadow: 0 3px 12px rgba(52, 68, 63, 0.06);
 }
 
 #area-cadastro h2 {
-    margin-top: 0;
-    color: #477B61;
-    font-size: 22px;
-    margin-bottom: 20px;
+  margin-top: 0;
+  color: #477B61;
+  font-size: 22px;
+  margin-bottom: 20px;
 }
 
 /* Campos do formulário */
 
 #form-tarefa {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
 }
 
 .campo {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
 }
 
 .campo label {
-    font-size: 14px;
-    font-weight: 700;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .campo input,
 .campo select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #DCE8E0;
-    border-radius: 10px;
-    background-color: #F9FBF9;
-    color: #34443F;
-    font-family: inherit;
-    font-size: 14px;
-    outline: none;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #DCE8E0;
+  border-radius: 10px;
+  background-color: #F9FBF9;
+  color: #34443F;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
 }
 
 .campo input:focus,
 .campo select:focus {
-    border-color: #65A88A;
+  border-color: #65A88A;
 }
 
 /* Mensagem de erro */
 
 .mensagem-erro {
-    grid-column: 1 / -1;
-    color: #B94A48;
-    font-size: 13px;
-    margin: 0;
+  grid-column: 1 / -1;
+  color: #B94A48;
+  font-size: 13px;
+  margin: 0;
 }
 
 /* Botão de cadastro */
 
 #form-tarefa button {
-    grid-column: 1 / -1;
-    padding: 13px;
-    border: none;
-    border-radius: 12px;
-    background-color: #65A88A;
-    color: #FFFFFF;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: background-color 0.2s;
+  grid-column: 1 / -1;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background-color: #65A88A;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.2s;
 }
 
 #form-tarefa button:hover {
-    background-color: #477B61;
+  background-color: #477B61;
 }
 
 /* Agenda semanal */
 
 #area-tarefas {
-    margin-bottom: 30px;
+  grid-column: 2;
+  margin-bottom: 0;
+}
+
+#area-filtros {
+    grid-column: 2;
 }
 
 .titulo-lista {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
 }
 
 .titulo-lista h2 {
-    color: #477B61;
-    font-size: 24px;
-    margin: 0;
+  color: #477B61;
+  font-size: 24px;
+  margin: 0;
 }
 
 /* Grupos por dia */
 
 .grupo-dia {
-    background-color: #EAF3ED;
-    padding: 20px;
-    border-radius: 18px;
-    margin-bottom: 20px;
-    box-shadow: 0 3px 12px rgba(52, 68, 63, 0.05);
-    height: fit-content;
+  background-color: #EAF3ED;
+  padding: 20px;
+  border-radius: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(52, 68, 63, 0.05);
+  height: fit-content;
 }
 
 .grupo-dia h3 {
-    color: #477B61;
-    font-size: 17px;
-    font-weight: 800;
-    text-transform: capitalize;
-    margin: 0 0 15px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #E5EEE8;
+  color: #477B61;
+  font-size: 17px;
+  font-weight: 800;
+  text-transform: capitalize;
+  margin: 0 0 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #E5EEE8;
 }
 
 #lista-tarefas {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    align-items: start;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
 }
 
 /* cartões de tarefa */
@@ -229,138 +254,193 @@ section {
 }
 
 .tarefa:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 12px rgba(52, 68, 63, 0.09);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(52, 68, 63, 0.09);
 }
 
 .tarefa h3 {
-    margin: 0 0 10px;
-    font-size: 18px;
-    color: #34443F;
+  margin: 0 0 10px;
+  font-size: 18px;
+  color: #34443F;
 }
 
 .tarefa p {
-    font-size: 14px;
-    margin: 6px 0;
-    color: #71847A;
+  font-size: 14px;
+  margin: 6px 0;
+  color: #71847A;
 }
 
 /* indicadores de prioridade */
 
 .tarefa.prioridade-baixa {
-    border-left: 5px solid #65A88A;
+  border-left: 5px solid #65A88A;
 }
 
 .tarefa.prioridade-média {
-    border-left: 5px solid #D9A441;
+  border-left: 5px solid #D9A441;
 }
 
 .tarefa.prioridade-alta {
-    border-left: 5px solid #D98278;
+  border-left: 5px solid #D98278;
 }
 
 /* Cores das categorias */
 
 .categoria-estudos {
-    background-color: #E9E1F7;
-    color: #715D9B;
+  background-color: #E9E1F7;
+  color: #715D9B;
 }
 
 .categoria-trabalho {
-    background-color: #DCEBFA;
-    color: #426C99;
+  background-color: #DCEBFA;
+  color: #426C99;
 }
 
 .categoria-casa {
-    background-color: #D9F0E5;
-    color: #477B61;
+  background-color: #D9F0E5;
+  color: #477B61;
 }
 
 .categoria-pessoal {
-    background-color: #F5DCD5;
-    color: #A65F52;
+  background-color: #F5DCD5;
+  color: #A65F52;
 }
 
 /* Etiquetas de categoria */
 
 .categoria {
-    display: inline-block;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 800;
-    margin: 8px 0;
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  margin: 8px 0;
 }
 
 .botao-concluir {
-    background-color: #65A88A;
-    color: #FFFFFF;
+  background-color: #D9F0E5;
+  color: #477B61;
 }
 
 .botao-excluir {
-    background-color: #F5DCD5;
-    color: #A65F52;
+  background-color: #F5DCD5;
+  color: #A65F52;
 }
 .botao-concluir,
 .botao-excluir,
 .botao-editar {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+  padding: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#botao-excluir-concluidas {
+    width: auto;
+    height: auto;
+    min-height: 36px;
     padding: 9px 16px;
     border: none;
     border-radius: 10px;
+    background-color: #F5DCD5;
+    color: #A65F52;
     font-family: inherit;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 800;
+    white-space: nowrap;
     cursor: pointer;
-    transition: background-color 0.2s, transform 0.2s;
+}
+
+.titulo-lista {
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 .botao-concluir:hover {
-    background-color: #477B61;
-    transform: translateY(-1px);
+  background-color: #477B61;
+  transform: translateY(-2px);
+  filter: brightness(0.96);
 }
 
 .botao-excluir:hover {
-    background-color: #EBC5BB;
-    transform: translateY(-1px);
+  background-color: #EBC5BB;
+  transform: translateY(-2px);
+  filter: brightness(0.96);
 }
 .botoes-tarefa {
-    display: flex;
-    gap: 10px;
-    margin-top: 15px;
+  display: flex;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.botoes-tarefa svg {
+    width: 19px;
+    height: 19px;
+    stroke-width: 2.2;
 }
 
 .prazo-atrasado {
-    display: inline-block;
-    padding: 5px 10px;
-    margin-top: 5px;
-    border-radius: 20px;
-    background-color: #F5DCD5;
-    color: #A65F52;
-    font-size: 12px;
-    font-weight: 800;
+  display: inline-block;
+  padding: 5px 10px;
+  margin-top: 5px;
+  border-radius: 20px;
+  background-color: #F5DCD5;
+  color: #A65F52;
+  font-size: 12px;
+  font-weight: 800;
 }
 
 .prazo-hoje {
-    background-color: #FFF0D6;
-    color: #A66B19;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 800;
-    display: inline-block;
-    margin-bottom: 8px;
+  background-color: #FFF0D6;
+  color: #A66B19;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-block;
+  margin-bottom: 8px;
 }
 
 .botao-editar {
-    background-color: #DCEBFA;
-    color: #426C99;
+  background-color: #DCEBFA;
+  color: #426C99;
 }
 
 .botao-editar:hover {
-    background-color: #C5DDF3;
-    transform: translateY(-1px);
+  background-color: #C5DDF3;
+  transform: translateY(-2px);
+  filter: brightness(0.96);
 }
 
+.categoria svg {
+  width: 14px;
+  height: 14px;
+  vertical-align: middle;
+  stroke-width: 2.2;
+}
+
+@media (max-width: 900px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    #area-indicadores,
+    #area-cadastro,
+    #area-filtros,
+    #area-tarefas {
+        grid-column: 1;
+        grid-row: auto;
+    }
+}
 
 /* Responsividade para celulares */
 
