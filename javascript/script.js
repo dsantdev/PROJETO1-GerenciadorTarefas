@@ -16,6 +16,11 @@ const totalTasks = document.getElementById("total-tarefas");
 const pendingTasks = document.getElementById("total-pendentes");
 const completedTasks = document.getElementById("total-concluidas");
 
+const statusFilter = document.getElementById("filtro-situacao");
+const categoryFilter = document.getElementById("filtro-categoria");
+
+const searchInput = document.getElementById("filtro-texto");
+
 //Array tarefas
 
 let tasks = [];
@@ -29,6 +34,11 @@ function addTask(event) {
     const category = campoCategoria.value;
     const priority = campoPrioridade.value;
     const date = campoData.value;
+    const isValid = validateForm(description, category, priority, date);
+
+    if (!isValid) {
+    return;
+}
 
     const newTask = {
         id: Date.now(),
@@ -40,6 +50,8 @@ function addTask(event) {
     };
 
     tasks.push(newTask);
+
+    saveTasks();
 
     renderTasks();
 
@@ -54,7 +66,26 @@ function renderTasks() {
 
     listaTarefas.innerHTML = "";
 
-    tasks.forEach(function(task) {
+    const filteredTasks = filterTasks();
+
+    if (filteredTasks.length === 0) {
+
+    const emptyMessage = document.createElement("p");
+
+    if (tasks.length === 0) {
+        emptyMessage.textContent = "Você ainda não possui tarefas.";
+    } else {
+        emptyMessage.textContent = "Nenhuma tarefa encontrada com esses filtros.";
+    }
+
+    listaTarefas.appendChild(emptyMessage);
+
+    updateIndicators();
+
+    return;
+}
+
+    filteredTasks.forEach(function(task) {
 
         const taskElement = document.createElement("div");
         taskElement.classList.add("tarefa");
@@ -103,6 +134,57 @@ function renderTasks() {
     updateIndicators();   
 }
 
+//Função para filtrar tarefas
+
+
+function filterTasks() {
+
+    let filteredTasks = tasks;
+
+    const status = statusFilter.value;
+    const category = categoryFilter.value;
+    const search = searchInput.value.toLowerCase().trim();
+
+    if (status === "pendentes") {
+        filteredTasks = filteredTasks.filter(function(task) {
+            return task.completed === false;
+        });
+    }
+
+    if (status === "concluidas") {
+        filteredTasks = filteredTasks.filter(function(task) {
+            return task.completed === true;
+        });
+    }
+
+    if (category !== "todas") {
+        filteredTasks = filteredTasks.filter(function(task) {
+            return task.category === category;
+        });
+    }
+
+    if (search !== "") {
+    filteredTasks = filteredTasks.filter(function(task) {
+        return task.description.toLowerCase().includes(search);
+    });
+}
+
+    return filteredTasks;
+}
+
+//Função para validar o formulário
+
+function validateForm(description, category, priority, date) {
+    if (description === "" || category === "" || priority === "" || date === "") {
+        mensagemErro.textContent = "Preencha todos os campos!";
+        return false;
+    }
+
+    mensagemErro.textContent = "";
+
+    return true;
+}
+
 //Função para concluir tarefas
 
 function toggleTask(id) {
@@ -117,6 +199,8 @@ function toggleTask(id) {
 
     task.completed = !task.completed;
 
+    saveTasks();
+
     renderTasks();
 
 }
@@ -125,7 +209,7 @@ function toggleTask(id) {
 
 function deleteTask(id) {
     
-    const confirmation = confirm("Tem certeza que quer excluir esta tarefa?");
+    const confirmation = confirm("Tem certeza que deseja excluir esta tarefa?");
 
     if (!confirmation) {
         return;
@@ -134,6 +218,8 @@ function deleteTask(id) {
     tasks = tasks.filter(function(task) {
         return task.id !==id;
     });
+
+    saveTasks();
 
     renderTasks();
 }
@@ -154,6 +240,33 @@ function updateIndicators() {
     completedTasks.textContent = completed;
 }
 
+// Função de LocalStorage
+
+function saveTasks() {
+
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+// Função para carregar as tarefas
+
+function loadTasks() {
+
+    const savedTasks = localStorage.getItem("tasks");
+
+    if (savedTasks) {
+        tasks = JSON.parse(savedTasks);
+    }
+    renderTasks();
+}
+
 //Evento de envio do Form
 
 formulario.addEventListener("submit", addTask);
+
+//Evento dos filtros
+
+statusFilter.addEventListener("change", renderTasks);
+categoryFilter.addEventListener("change", renderTasks);
+searchInput.addEventListener("input", renderTasks);
+
+loadTasks();
